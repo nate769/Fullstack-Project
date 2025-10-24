@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class WatchListService {
-  private API = 'http://localhost:3000/api/user/watchList';
+  private API = `${environment.apiUrl}/api/user/watchList`;
 
   constructor(private http: HttpClient) { }
 

@@ -7,7 +7,11 @@ This repository contains two parts:
 - `server/` — Express.js API (MongoDB-backed).
 - `client/` — Angular frontend application.
 
-## How to run
+## 🚀 Quick Deployment
+
+**Want to deploy this app?** Check out the [DEPLOYMENT.md](./DEPLOYMENT.md) guide for step-by-step instructions to deploy to Vercel + Railway.
+
+## How to run locally
 
 Open PowerShell and run these steps.
 

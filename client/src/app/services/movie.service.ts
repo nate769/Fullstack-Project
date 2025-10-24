@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Movie } from '../model/movie';
+import { environment } from '../../environments/environment';
 
 interface PaginatedMoviesResponse {
   movies: Movie[];
@@ -15,7 +16,7 @@ interface PaginatedMoviesResponse {
   providedIn: 'root'
 })
 export class MovieService {
-  private API = 'http://localhost:3000/api/movies';
+  private API = `${environment.apiUrl}/api/movies`;
 
   constructor(private http: HttpClient) { }
 

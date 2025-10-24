@@ -5,7 +5,7 @@ require('dotenv').config();
 const app = express();
 const mongoose = require('mongoose');
 const path = require('path');
-const PORT = process.env.PORT | 3000;
+const PORT = process.env.PORT || 3000;
 const mongoURL = process.env.DB_CONNECTION_STRING;
 const authRoutes = require('./routes/AuthRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -13,7 +13,15 @@ const movieRoutes = require('./routes/moviesRoutes');
 var cors = require('cors')
 
 // Middlewares
-app.use(cors({ origin: 'http://localhost:4200', credentials: true }));
+const allowedOrigins = [
+  'http://localhost:4200',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({ 
+  origin: allowedOrigins, 
+  credentials: true 
+}));
 app.use(cookieParser());
 app.use(express.json());
 app.use('/auth', authRoutes);

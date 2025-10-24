@@ -1,0 +1,11 @@
+# Vercel Deployment Configuration
+# This file tells Vercel how to build and deploy your Angular app
+
+# Build command
+npm run build
+
+# Output directory
+dist
+
+# Install command
+npm install

@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private API = 'http://localhost:3000/auth';
+  private API = `${environment.apiUrl}/auth`;
   isLoggedIn: boolean = false;
   constructor(private http: HttpClient) {
     this.verify();
